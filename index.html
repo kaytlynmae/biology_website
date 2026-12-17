@@ -117,11 +117,6 @@
         physical structure, molecular aspect, physiological mechanisms,
         development and evolution.
       </p>
-      <!-- Links to the previous and the next page -->
-      <p class="page-links">
-        <a class="swipe" href="#home">&#8593; previous</a>
-        <a class="swipe" href="#microbiology">next &#8595;</a>
-      </p>
     </div>
   </section>
 
@@ -151,11 +146,6 @@
         help with our breathing and the exchange of gases, recycle carbon
         dioxide and oxygen in the soil, and generate the largest portion of
         the oxygen we use to breathe.
-      </p>
-      <!-- Links to the previous and the next page -->
-      <p class="page-links">
-        <a class="swipe" href="#biology">&#8593; previous</a>
-        <a class="swipe" href="#botany">next &#8595;</a>
       </p>
     </div>
   </section>
@@ -187,11 +177,6 @@
         crop improvements, uncovering plant-based medicines, and guiding
         conservation efforts to protect biodiversity.
       </p>
-      <!-- Links to the previous and the next page -->
-      <p class="page-links">
-        <a class="swipe" href="#microbiology">&#8593; previous</a>
-        <a class="swipe" href="#zoology">next &#8595;</a>
-      </p>
     </div>
   </section>
 
@@ -219,11 +204,6 @@
         species, improves veterinary care and livestock management, and
         provides vital biological insights that advance human medicine.
       </p>
-      <!-- Links to the previous and the next page -->
-      <p class="page-links">
-        <a class="swipe" href="#botany">&#8593; previous</a>
-        <a class="swipe" href="#anatomy">next &#8595;</a>
-      </p>
     </div>
   </section>
 
@@ -248,11 +228,6 @@
         enables its biological function. For instance, how the hollow bones of
         birds reduce weight for flight, or how the branching chambers of human
         lungs maximize oxygen exchange.
-      </p>
-      <!-- Links to the previous and the next page -->
-      <p class="page-links">
-        <a class="swipe" href="#zoology">&#8593; previous</a>
-        <a class="swipe" href="#physiology">next &#8595;</a>
       </p>
     </div>
   </section>
@@ -286,11 +261,6 @@
         pharmacology, and sports science by helping experts understand how
         diseases disrupt normal bodily functions and how treatments can
         restore balance.
-      </p>
-      <!-- Links to the previous and the next page -->
-      <p class="page-links">
-        <a class="swipe" href="#anatomy">&#8593; previous</a>
-        <a class="swipe" href="#author">next &#8595;</a>
       </p>
     </div>
   </section>
@@ -335,11 +305,6 @@
         </li>
       </ul>
 
-      <!-- Links to the previous and the next page -->
-      <p class="page-links">
-        <a class="swipe" href="#physiology">&#8593; previous</a>
-        <a class="swipe" href="#references">references &#8595;</a>
-      </p>
     </div>
 
     <!-- Right side: the photo -->
@@ -403,15 +368,64 @@
 
     </div>
 
-    <p class="page-links">
-      <a class="swipe" href="#author">&#8593; previous</a>
-    </p>
   </section>
 
   <!-- ========== FOOTER ========== -->
   <footer>
     <p>Biology's Branches &copy; 2026 &middot; Kaytlyn Mae Diaz Calonzo</p>
   </footer>
+
+  <!-- ========== FLOATING PREVIOUS / NEXT BAR ==========
+       This bar stays at the bottom of the screen on every page (see
+       .page-nav in style.css). The two links get their target from the
+       JavaScript below, depending on which page is on screen. -->
+  <div class="page-nav">
+    <a id="prev-link" href="#home">&#8593; previous</a>
+    <a id="next-link" href="#biology">next &#8595;</a>
+  </div>
+
+  <!-- The little bit of JavaScript that makes the floating bar work.
+       1. "pages" is the list of sections in order.
+       2. On every scroll we find the page whose top is closest to the top
+          of the screen = the page you are reading now.
+       3. The "previous" link points to the page before it and "next" to
+          the page after it. On the first page "previous" is hidden, on
+          the last page "next" is hidden. -->
+  <script>
+    var pages = ["home", "biology", "microbiology", "botany", "zoology",
+                 "anatomy", "physiology", "author", "references"];
+    var prevLink = document.getElementById("prev-link");
+    var nextLink = document.getElementById("next-link");
+
+    function updatePageNav() {
+      // Which page is on screen? The one that starts above the middle of the screen,
+      // taking the last one that does (pages are in order from top to bottom).
+      var current = 0;
+      var middle = window.innerHeight / 2;
+      for (var i = 0; i < pages.length; i++) {
+        var top = document.getElementById(pages[i]).getBoundingClientRect().top;
+        if (top <= middle) { current = i; }
+      }
+
+      if (current > 0) {
+        prevLink.href = "#" + pages[current - 1];
+        prevLink.style.display = "inline";
+      } else {
+        prevLink.style.display = "none";        /* first page: nothing before it */
+      }
+
+      if (current < pages.length - 1) {
+        nextLink.href = "#" + pages[current + 1];
+        nextLink.style.display = "inline";
+      } else {
+        nextLink.style.display = "none";        /* last page: nothing after it */
+      }
+    }
+
+    window.addEventListener("scroll", updatePageNav);
+    window.addEventListener("resize", updatePageNav);
+    updatePageNav();   /* run once when the page opens */
+  </script>
 
 </body>
 </html>
