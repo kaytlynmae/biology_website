@@ -1,0 +1,549 @@
+/* ==========================================================
+   style.css - all the formatting for the "Biology's Branches" website
+   (used by index.html)
+   ==========================================================
+
+   How CSS works (quick reminder):
+     selector { property: value; }
+   The selector says WHICH element to style (for example "h1" or "#botany"),
+   and each property: value pair says HOW to style it.
+
+   # means "the element with this id"     -> #botany  styles <section id="botany">
+   . means "the elements with this class" -> .branch  styles every <section class="branch">
+*/
+
+
+/* ---------- 1. Colours used on the site ---------- */
+/* These are the exact colours sampled from the pages of Biology.pdf,
+   so each section looks like its page in the design. */
+:root {
+  --home-brown:   #613711;   /* page 1: home                 */
+  --rust:         #813d1a;   /* page 2: biology simplified   */
+  --mustard:      #c28b3c;   /* page 3 microbiology + page 5 zoology */
+  --red:          #aa2d23;   /* page 4: botany               */
+  --maroon:       #611711;   /* page 6: anatomy              */
+  --brick:        #8b2318;   /* page 7: physiology           */
+  --cream:        #f4ead6;   /* about the author             */
+  --wine:         #3b0e0e;   /* dark wine text on cream      */
+  --ink:          #2a1407;   /* navigation bar               */
+  --pale:         #f6e6dd;   /* pale pink text, like "Biology" on the cover */
+  --white:        #ffffff;
+  --black:        #222222;
+}
+
+
+/* ---------- 2. Basic page settings ---------- */
+html {
+  scroll-behavior: smooth;       /* clicking a menu link glides to the section */
+}
+
+body {
+  margin: 0;                     /* remove the browser's default gap */
+  font-family: 'Playfair Display', Georgia, serif;
+  color: var(--black);
+  background-color: var(--home-brown);
+}
+
+/* Each section = one "page" of the design, at least as tall as the screen */
+section {
+  min-height: 100vh;             /* vh = % of the screen height */
+  box-sizing: border-box;
+  scroll-margin-top: 60px;       /* leave room for the sticky menu when jumping to a section */
+}
+
+/* The elegant thin serif for all titles, like "Biology" on the cover */
+h1, h2, h3 {
+  font-family: 'Cormorant Garamond', 'Playfair Display', serif;
+  font-weight: 400;
+  margin: 0;
+}
+
+/* Images should never be wider than the box they are in */
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Paragraphs: comfortable reading size and line spacing */
+p {
+  font-size: 19px;
+  line-height: 1.65;
+}
+
+
+/* ---------- 3. Navigation bar ---------- */
+header {
+  position: sticky;              /* the bar stays at the top while scrolling */
+  top: 0;
+  z-index: 10;                   /* ...and above the pictures */
+  background-color: var(--ink);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+nav {
+  display: flex;                 /* put the links side by side */
+  justify-content: center;
+  flex-wrap: wrap;               /* on a narrow screen the links go to a 2nd line */
+  gap: 6px 28px;
+  padding: 12px 20px;
+}
+
+nav a {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--pale);
+  text-decoration: none;         /* no underline */
+}
+
+nav a:hover {
+  text-decoration: underline;    /* underline when the mouse is over it */
+}
+
+
+/* ---------- 4. PAGE 1: Home ---------- */
+#home {
+  background-color: var(--home-brown);
+  color: var(--pale);
+  display: flex;
+  flex-direction: column;        /* strip on top, body below */
+}
+
+/* The strip: picture as background, title written over it */
+.hero-strip {
+  position: relative;            /* so the title can be placed on top of the picture */
+  background-color: #000;
+  height: 220px;
+  overflow: hidden;
+}
+
+.hero-strip img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;             /* fill the strip, cropping the edges if needed */
+  object-position: center;
+  opacity: 0.85;
+}
+
+.hero-strip h1 {
+  position: absolute;            /* sits on top of the picture... */
+  left: 8%;
+  bottom: 28px;                  /* ...near the bottom-left, like the design */
+  font-size: 110px;
+  font-weight: 300;
+  line-height: 1;
+  color: var(--pale);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
+}
+
+/* "'s Branches" is smaller and italic, like "at it's" on the cover */
+.hero-sub {
+  font-style: italic;
+  font-size: 0.55em;
+  margin-left: 6px;
+}
+
+/* Under the strip: text on the left, brain picture on the right */
+.hero-body {
+  flex: 1;                       /* takes all the remaining height of the section */
+  display: flex;
+  align-items: flex-end;         /* the brain sits on the bottom edge of the page */
+  gap: 40px;
+  padding: 40px 6% 0 8%;
+}
+
+.hero-text {
+  flex: 1;
+  padding-bottom: 50px;
+}
+
+.hero-intro {
+  font-style: italic;
+  font-size: 22px;
+  max-width: 560px;
+}
+
+/* The numbered list of branches. Each item is one link. */
+.branch-list {
+  margin: 20px 0 30px 0;
+  padding-left: 28px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+}
+
+.branch-list li {
+  margin-bottom: 10px;
+}
+
+.branch-list a {
+  color: var(--pale);
+  text-decoration: none;
+}
+
+.branch-list strong {
+  font-weight: 600;
+  font-size: 26px;
+}
+
+/* The one-sentence preview sits on its own line, a bit lighter */
+.branch-list span {
+  display: block;
+  font-style: italic;
+  font-size: 19px;
+  opacity: 0.85;
+}
+
+.branch-list a:hover strong {
+  text-decoration: underline;
+}
+
+/* The "swipe down" / "next" links at the end of every page.
+   "inherit" = same colour as the text around it, so it is pale on the dark
+   pages and dark wine on the mustard and cream pages. */
+.swipe {
+  display: inline-block;
+  margin-top: 20px;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 20px;
+  color: inherit;
+  text-decoration: none;
+  letter-spacing: 1px;
+}
+
+.swipe:hover {
+  text-decoration: underline;
+}
+
+/* "previous" and "next" side by side with a gap between them */
+.page-links {
+  display: flex;
+  gap: 40px;
+  margin: 0;
+}
+
+.page-links .swipe {
+  margin-top: 20px;
+}
+
+.hero-brain {
+  width: 36%;
+  max-height: 72vh;
+  object-fit: contain;
+  object-position: bottom;
+  mix-blend-mode: screen;        /* the picture has a black background; "screen"
+                                    makes black disappear into the brown page,
+                                    so the head floats like in the design */
+}
+
+
+/* ---------- 5. The branch pages (pages 2 to 7) ---------- */
+/* One recipe for all six: a tall picture on one side, text on the other.
+   The class "img-left" or "img-right" on the <section> picks the side. */
+.branch {
+  display: flex;
+  color: var(--pale);
+}
+
+.branch.img-right {
+  flex-direction: row-reverse;   /* same layout, mirrored */
+}
+
+/* The picture column: 38% of the width, as tall as the section */
+.branch-pic {
+  width: 38%;
+  flex-shrink: 0;
+}
+
+.branch-pic img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;             /* fill the column, cropping top/bottom if needed */
+  object-position: center;
+}
+
+/* The text column */
+.branch-text {
+  flex: 1;
+  padding: 60px 7%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;       /* text vertically centred in the page */
+  max-width: 760px;
+}
+
+.branch-text h2 {
+  font-size: 72px;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+/* The short "Botany; the study of plants" line under the title */
+.definition {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 28px;
+  margin: 0 0 25px 0;
+  opacity: 0.9;
+}
+
+/* The list of branches on the Biology page (no bullets, a line each) */
+.plain-list {
+  list-style: none;
+  padding: 0 0 0 20px;
+  margin: 0 0 20px 0;
+  border-left: 3px solid rgba(255, 255, 255, 0.5);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px;
+  line-height: 1.6;
+}
+
+.plain-list a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.plain-list a:hover {
+  text-decoration: underline;
+}
+
+/* One background colour per page, sampled from the PDF */
+#biology     { background-color: var(--rust); }
+#microbiology{ background-color: var(--mustard); color: var(--wine); }
+#botany      { background-color: var(--red); }
+#zoology     { background-color: var(--mustard); color: var(--wine); }
+#anatomy     { background-color: var(--maroon); }
+#physiology  { background-color: var(--brick); }
+
+/* On the two mustard pages the dividing line is dark instead of white */
+#microbiology .plain-list, #zoology .plain-list { border-color: var(--wine); }
+
+
+/* ---------- 6. PAGE 8: About the author ---------- */
+#author {
+  background-color: var(--cream);
+  color: var(--wine);
+  display: flex;                 /* text on the left, photo on the right */
+  align-items: flex-start;       /* the name starts at the top... */
+  gap: 20px;
+  padding: 50px 0 0 7%;
+}
+
+.author-text {
+  width: 55%;
+  padding-bottom: 50px;
+}
+
+.author-photo {
+  width: 45%;
+  align-self: flex-end;          /* ...and the photo sits on the bottom edge, like the design */
+}
+
+.author-photo img {
+  width: 100%;
+}
+
+/* The page title "About the Author", same look as the other page titles,
+   with a thin line under it */
+#author .page-title {
+  font-size: 56px;
+  line-height: 1;
+  padding-bottom: 12px;
+  margin-bottom: 30px;
+  border-bottom: 2px solid var(--wine);
+  max-width: 600px;
+}
+
+/* The name: tall capitals on the first line, italic serif on the second */
+.author-name {
+  margin: 0;
+  font-weight: normal;
+}
+
+.author-first {
+  display: block;
+  font-family: 'Cinzel', 'Playfair Display', serif;
+  font-size: 90px;
+  line-height: 1;
+  text-transform: uppercase;     /* KAYTLYN MAE */
+  letter-spacing: 2px;
+}
+
+.author-last {
+  display: block;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-size: 56px;
+  line-height: 1.1;
+}
+
+.ornament {
+  width: 70%;
+  margin: 15px 0 25px 0;
+}
+
+.author-title {
+  font-variant: small-caps;      /* SMALL CAPITALS */
+  font-size: 30px;
+  letter-spacing: 3px;
+  margin: 0 0 25px 20px;
+}
+
+/* The quote, with a dotted line on its left like the design */
+#author blockquote {
+  margin: 0 0 10px 0;
+  padding-left: 25px;
+  border-left: 4px dotted var(--wine);
+  font-style: italic;
+  font-size: 21px;
+  line-height: 1.5;
+  color: var(--black);
+  max-width: 600px;
+}
+
+.signature {
+  font-family: 'Great Vibes', cursive;
+  font-size: 52px;
+  margin: 0 0 30px 55%;          /* pushed to the right, under the quote */
+}
+
+/* The list of accounts */
+.socials {
+  list-style: none;              /* no bullet points */
+  padding: 0;
+  margin: 0;
+}
+
+.socials li {
+  display: flex;                 /* icon and name side by side */
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.socials img {
+  width: 44px;
+  height: 44px;
+}
+
+.socials a {
+  font-style: italic;
+  font-size: 22px;
+  color: var(--wine);
+  text-decoration: none;
+}
+
+.socials a:hover {
+  text-decoration: underline;
+}
+
+
+/* ---------- 7. References ---------- */
+#references {
+  min-height: 0;                 /* only as tall as its content */
+  background-color: var(--wine);
+  color: var(--pale);
+  padding: 50px 7% 60px 7%;
+}
+
+#references h2 {
+  font-size: 56px;
+  margin-bottom: 25px;
+}
+
+/* Two columns of references side by side */
+.ref-columns {
+  display: flex;
+  gap: 50px;
+}
+
+.ref-group {
+  flex: 1;
+}
+
+#references h3 {
+  font-size: 28px;
+  font-weight: 600;
+  margin: 20px 0 8px 0;
+}
+
+#references ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+#references li {
+  font-size: 16px;
+  line-height: 1.5;
+  margin-bottom: 10px;
+}
+
+#references a {
+  color: var(--pale);
+  word-break: break-all;         /* long web addresses may break anywhere */
+}
+
+
+/* ---------- 8. Footer ---------- */
+footer {
+  background-color: var(--ink);
+  color: var(--pale);
+  text-align: center;
+  padding: 18px;
+}
+
+footer p {
+  margin: 0;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px;
+}
+
+
+/* ---------- 9. Phones and narrow screens ---------- */
+/* Everything inside this block only applies when the screen is 760px wide
+   or less. Pictures go on top and the text underneath, and the mobile crops
+   chosen in index.html (<source media="(max-width: 760px)">) are used. */
+@media (max-width: 760px) {
+
+  nav { gap: 4px 16px; padding: 10px 12px; }
+  nav a { font-size: 16px; }
+
+  section { scroll-margin-top: 80px; }   /* the menu is two lines tall here */
+
+  /* Home */
+  .hero-strip { height: 170px; }
+  .hero-strip h1 { font-size: 60px; left: 16px; bottom: 18px; }
+  .hero-body { flex-direction: column; align-items: stretch; gap: 10px; padding: 24px 16px 0 16px; }
+  .hero-text { padding-bottom: 20px; }
+  .hero-intro { font-size: 19px; }
+  .branch-list { font-size: 20px; padding-left: 22px; }
+  .branch-list strong { font-size: 22px; }
+  .branch-list span { font-size: 17px; }
+  .hero-brain { width: 70%; max-height: none; margin: 0 auto; }
+
+  /* Branch pages: picture on top (the landscape crop), text below */
+  .branch, .branch.img-right { flex-direction: column; }
+  .branch-pic { width: 100%; height: 240px; }
+  .branch-text { padding: 28px 16px 40px 16px; max-width: none; }
+  .branch-text h2 { font-size: 48px; }
+  .definition { font-size: 22px; }
+  p { font-size: 17px; }
+
+  /* About the author: text on top, photo underneath */
+  #author { display: block; padding: 30px 16px 0 16px; }
+  .author-text, .author-photo { width: 100%; }
+  .author-text { padding-bottom: 20px; }
+  #author .page-title { font-size: 40px; margin-bottom: 20px; }
+  .author-first { font-size: 44px; }
+  .author-last { font-size: 32px; }
+  .ornament { width: 90%; }
+  .author-title { font-size: 22px; margin-left: 0; }
+  #author blockquote { font-size: 17px; }
+  .signature { font-size: 42px; margin-left: 40%; }
+
+  /* References: one column */
+  .ref-columns { flex-direction: column; gap: 0; }
+  #references { padding: 40px 16px; }
+  #references h2 { font-size: 44px; }
+}

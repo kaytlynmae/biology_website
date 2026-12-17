@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biology's Branches</title>
+
+  <!-- Fonts from Google:
+         Cormorant Garamond = the thin elegant serif used for "Biology" on the cover
+         Playfair Display   = the serif used for the paragraphs
+         Cinzel             = tall capitals of the author's name
+         Great Vibes        = the handwritten signature -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@400&family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <!-- All the formatting (colours, sizes, spacing) lives in style.css -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ========== NAVIGATION BAR (stays at the top while you scroll) ==========
+       Every link starts with # : it jumps to the section with that id on
+       THIS page instead of opening another file. -->
+  <header>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#biology">Biology</a>
+      <a href="#microbiology">Microbiology</a>
+      <a href="#botany">Botany</a>
+      <a href="#zoology">Zoology</a>
+      <a href="#anatomy">Anatomy</a>
+      <a href="#physiology">Physiology</a>
+      <a href="#author">About the Author</a>
+    </nav>
+  </header>
+
+  <!-- ========== PAGE 1: HOME ========== -->
+  <section id="home">
+
+    <!-- The strip at the top: the two hands + atom picture with the title on it.
+         <picture> lets the browser choose a different picture on a phone
+         (a crop of the middle part) and on a computer (the whole picture). -->
+    <div class="hero-strip">
+      <picture>
+        <source media="(max-width: 760px)" srcset="assets/home-hands-mobile.jpg">
+        <img src="assets/home-hands.jpg" alt="Two hands reaching towards an atom with a brain in the middle">
+      </picture>
+      <h1>Biology<span class="hero-sub">'s Branches</span></h1>
+    </div>
+
+    <!-- Below the strip: a short list of the branches on the left and
+         the brain picture on the right -->
+    <div class="hero-body">
+
+      <div class="hero-text">
+        <p class="hero-intro">
+          Biology is the study of life, from the smallest cell to the biggest
+          of beasts. This page walks through five of its branches:
+        </p>
+
+        <!-- Each item is a link to the matching section further down.
+             The first line is the branch, the second is a one-sentence preview. -->
+        <ol class="branch-list">
+          <li><a href="#microbiology"><strong>Microbiology</strong>
+              <span>organisms too small to see, that build us and the air we breathe</span></a></li>
+          <li><a href="#botany"><strong>Botany</strong>
+              <span>plants, photosynthesis and the base of every food web</span></a></li>
+          <li><a href="#zoology"><strong>Zoology</strong>
+              <span>animals, their anatomy, behaviour and evolution</span></a></li>
+          <li><a href="#anatomy"><strong>Anatomy</strong>
+              <span>how the body is built, from cells to bones and organs</span></a></li>
+          <li><a href="#physiology"><strong>Physiology</strong>
+              <span>how those parts actually work and keep us in balance</span></a></li>
+        </ol>
+
+        <a class="swipe" href="#biology">swipe down &#8595;</a>
+      </div>
+
+      <img class="hero-brain" src="assets/home-brain.jpg"
+           alt="Side view of a transparent human head showing the brain glowing orange">
+    </div>
+  </section>
+
+  <!-- ========== PAGE 2: BIOLOGY SIMPLIFIED ==========
+       Every branch section is built the same way:
+         <section class="branch ..."> picture + text </section>
+       "img-left" or "img-right" says on which side the picture goes.
+       Inside <picture>, the phone gets the landscape crop ("-mobile.jpg")
+       and the computer gets the tall version ("-desktop.jpg"). -->
+  <section id="biology" class="branch img-left">
+    <picture class="branch-pic">
+      <source media="(max-width: 760px)" srcset="assets/biology-mobile.jpg">
+      <img src="assets/biology-desktop.jpg" alt="Vintage anatomy collage: a heart, a brain, a skeleton holding roses">
+    </picture>
+
+    <div class="branch-text">
+      <h2>Biology simplified</h2>
+      <p class="definition">Biology; study of life</p>
+      <p>
+        From the Greek words <em>bios</em>, which means "life", and <em>logos</em>,
+        which means "study". It explores every single atom of a body, from the
+        smallest organism to the biggest of beasts.
+      </p>
+      <p>
+        This field of study has many aspects to it and many specializations
+        within this broad field, such as:
+      </p>
+      <ul class="plain-list">
+        <li><a href="#microbiology">Microbiology</a></li>
+        <li><a href="#botany">Botany</a></li>
+        <li><a href="#zoology">Zoology</a></li>
+        <li><a href="#anatomy">Anatomy</a></li>
+        <li><a href="#physiology">Physiology</a></li>
+      </ul>
+      <p>
+        Commonly, this is the microscopic chemistry inside cells that connects
+        the ecosystem of the human and the species being studied, in terms of
+        physical structure, molecular aspect, physiological mechanisms,
+        development and evolution.
+      </p>
+      <!-- Links to the previous and the next page -->
+      <p class="page-links">
+        <a class="swipe" href="#home">&#8593; previous</a>
+        <a class="swipe" href="#microbiology">next &#8595;</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ========== PAGE 3: MICROBIOLOGY ========== -->
+  <section id="microbiology" class="branch img-right">
+    <picture class="branch-pic">
+      <source media="(max-width: 760px)" srcset="assets/microbiology-mobile.jpg">
+      <img src="assets/microbiology-desktop.jpg" alt="Colourful petri dishes with bacterial cultures">
+    </picture>
+
+    <div class="branch-text">
+      <h2>Microbiology</h2>
+      <p class="definition">Microbiology; the study of microscopic organisms</p>
+      <p>
+        Entities that are too small to be seen by the naked eye. Despite their
+        size, most of what builds us is this aspect of life: small organisms
+        that create a big impact on the effects of the environment.
+      </p>
+      <p>
+        From deep-sea vents to the inside of the human body. Inside humans,
+        trillions of beneficial microorganisms form the microbiome, a living
+        ecosystem that breaks down complex food, produces essential vitamins,
+        and trains the immune system to fight off harmful invaders.
+      </p>
+      <p>
+        Beyond human health, microbes are crucial for the environment. They
+        help with our breathing and the exchange of gases, recycle carbon
+        dioxide and oxygen in the soil, and generate the largest portion of
+        the oxygen we use to breathe.
+      </p>
+      <!-- Links to the previous and the next page -->
+      <p class="page-links">
+        <a class="swipe" href="#biology">&#8593; previous</a>
+        <a class="swipe" href="#botany">next &#8595;</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ========== PAGE 4: BOTANY ========== -->
+  <section id="botany" class="branch img-left">
+    <picture class="branch-pic">
+      <source media="(max-width: 760px)" srcset="assets/botany-mobile.jpg">
+      <img src="assets/botany-desktop.jpg" alt="Collage of flowers, herbs and a herbology poster with the word Botany">
+    </picture>
+
+    <div class="branch-text">
+      <h2>Botany</h2>
+      <p class="definition">Botany; the study of plants</p>
+      <p>
+        Dedicated to the study of plants, from the smallest algae and mosses to
+        towering trees and fragrant flowers. This encapsulates the study of the
+        different plant forms that surround our planet: their structure, body,
+        and their reproduction.
+      </p>
+      <p>
+        Through the process of photosynthesis, plants capture sunlight to
+        convert water and carbon dioxide into chemical energy, forming the
+        foundational base of nearly every food web on Earth while releasing the
+        oxygen that sustains animal life.
+      </p>
+      <p>
+        Botany plays a vital role in human civilization by driving agricultural
+        crop improvements, uncovering plant-based medicines, and guiding
+        conservation efforts to protect biodiversity.
+      </p>
+      <!-- Links to the previous and the next page -->
+      <p class="page-links">
+        <a class="swipe" href="#microbiology">&#8593; previous</a>
+        <a class="swipe" href="#zoology">next &#8595;</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ========== PAGE 5: ZOOLOGY ========== -->
+  <section id="zoology" class="branch img-left">
+    <picture class="branch-pic">
+      <source media="(max-width: 760px)" srcset="assets/zoology-mobile.jpg">
+      <img src="assets/zoology-desktop.jpg" alt="Collage of animals: a bear, a cow, an elephant, a wolf, a giraffe, a frog and a bird">
+    </picture>
+
+    <div class="branch-text">
+      <h2>Zoology</h2>
+      <p class="definition">Zoology; focused on animals</p>
+      <p>
+        Dedicated to the specific study of animals, covering everything from
+        microscopic cells to invertebrates, birds, fish and mammals. Zoologists
+        investigate the internal and external anatomy of these creatures, how
+        their organ systems function, how they communicate and behave in the
+        wild, and how they evolved over millions of years to survive in extreme
+        environments.
+      </p>
+      <p>
+        Beyond deepening our understanding of the animal kingdom, zoology
+        directly informs wildlife conservation programs to save endangered
+        species, improves veterinary care and livestock management, and
+        provides vital biological insights that advance human medicine.
+      </p>
+      <!-- Links to the previous and the next page -->
+      <p class="page-links">
+        <a class="swipe" href="#botany">&#8593; previous</a>
+        <a class="swipe" href="#anatomy">next &#8595;</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ========== PAGE 6: ANATOMY ========== -->
+  <section id="anatomy" class="branch img-right">
+    <picture class="branch-pic">
+      <source media="(max-width: 760px)" srcset="assets/anatomy-mobile.jpg">
+      <img src="assets/anatomy-desktop.jpg" alt="Vintage drawing of the muscles and bones of a human head, with skulls and flowers">
+    </picture>
+
+    <div class="branch-text">
+      <h2>Anatomy</h2>
+      <p class="definition">Anatomy; study of the human systems</p>
+      <p>
+        It examines everything from microscopic cellular arrangements and
+        tissues (microscopic anatomy) to visible organs, bones, and muscles
+        (gross anatomy), mapping out how each piece is built and positioned
+        within the body.
+      </p>
+      <p>
+        Anatomists often investigate how an organism's physical form directly
+        enables its biological function. For instance, how the hollow bones of
+        birds reduce weight for flight, or how the branching chambers of human
+        lungs maximize oxygen exchange.
+      </p>
+      <!-- Links to the previous and the next page -->
+      <p class="page-links">
+        <a class="swipe" href="#zoology">&#8593; previous</a>
+        <a class="swipe" href="#physiology">next &#8595;</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ========== PAGE 7: PHYSIOLOGY ========== -->
+  <section id="physiology" class="branch img-right">
+    <picture class="branch-pic">
+      <source media="(max-width: 760px)" srcset="assets/physiology-mobile.jpg">
+      <img src="assets/physiology-desktop.jpg" alt="Collage of anatomical drawings of the heart, brain, lungs and nerves with the word Physiology">
+    </picture>
+
+    <div class="branch-text">
+      <h2>Physiology</h2>
+      <p class="definition">Physiology; how living things work</p>
+      <p>
+        Physiology is the branch of biology dedicated to studying how living
+        organisms and their individual parts, from microscopic cells and
+        tissues to major organ systems, actually function and carry out the
+        physical and chemical processes of life. While anatomy focuses on what
+        a body part looks like and where it is located, physiology explains how
+        that part works in action, such as how neurons fire electrical signals,
+        how muscles contract, or how kidneys filter waste from the blood.
+      </p>
+      <p>
+        A central focus of physiology is homeostasis, the intricate set of
+        feedback loops an organism uses to keep its internal environment
+        stable, regulating body temperature, blood pressure, and pH levels
+        despite constant changes in the outside world. Beyond revealing the
+        hidden mechanics that keep plants, animals, and humans alive,
+        physiology serves as the scientific backbone of modern medicine,
+        pharmacology, and sports science by helping experts understand how
+        diseases disrupt normal bodily functions and how treatments can
+        restore balance.
+      </p>
+      <!-- Links to the previous and the next page -->
+      <p class="page-links">
+        <a class="swipe" href="#anatomy">&#8593; previous</a>
+        <a class="swipe" href="#author">next &#8595;</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ========== PAGE 8: ABOUT THE AUTHOR ========== -->
+  <section id="author">
+
+    <!-- Left side: the page title, then the name, title, quote and signature -->
+    <div class="author-text">
+      <h2 class="page-title">About the Author</h2>
+
+      <h3 class="author-name">
+        <span class="author-first">Kaytlyn Mae</span>
+        <span class="author-last">Diaz Calonzo</span>
+      </h3>
+
+      <img class="ornament" src="assets/author-ornament.jpg" alt="">
+
+      <p class="author-title">Multi-passionate Artist</p>
+
+      <blockquote>
+        "I show my craft so everyone can see how beautiful the simplest things
+        in life can be. Music, dancing, directing, acting, and everything alike
+        show that there is a ray of sunshine in every piece of art."
+      </blockquote>
+
+      <p class="signature">- Kaytlyn</p>
+
+      <!-- One line per account: icon + name. Each one is a link. -->
+      <ul class="socials">
+        <li>
+          <img src="assets/icon-mail.png" alt="Gmail">
+          <a href="mailto:Kaytlyn.mae@gmail.com">Kaytlyn.mae@gmail.com</a>
+        </li>
+        <li>
+          <img src="assets/icon-tiktok.png" alt="TikTok">
+          <a href="https://www.tiktok.com/@Keitosings_">Keitosings_</a>
+        </li>
+        <li>
+          <img src="assets/icon-instagram.png" alt="Instagram">
+          <a href="https://www.instagram.com/lenta.ni_ace">lenta.ni_ace</a>
+        </li>
+      </ul>
+
+      <!-- Links to the previous and the next page -->
+      <p class="page-links">
+        <a class="swipe" href="#physiology">&#8593; previous</a>
+        <a class="swipe" href="#references">references &#8595;</a>
+      </p>
+    </div>
+
+    <!-- Right side: the photo -->
+    <div class="author-photo">
+      <img src="assets/author-photo.jpg" alt="Kaytlyn Mae Diaz Calonzo in a pink robe, hand on her chin">
+    </div>
+  </section>
+
+  <!-- ========== REFERENCES ========== -->
+  <section id="references">
+    <h2>References</h2>
+
+    <div class="ref-columns">
+
+      <div class="ref-group">
+        <h3>General Biology &amp; Branches</h3>
+        <ul>
+          <li>Clark, M. A., Douglas, M., &amp; Choi, J. (2018). <em>Biology 2e</em> (Section 1.1: The Science of Biology). OpenStax.
+              <a href="https://openstax.org/books/biology-2e/pages/1-1-the-science-of-biology">openstax.org/books/biology-2e/pages/1-1-the-science-of-biology</a></li>
+          <li>Encyclopædia Britannica. (2026, November 27). Biology.
+              <a href="https://www.britannica.com/science/biology">britannica.com/science/biology</a></li>
+          <li>Encyclopædia Britannica. Branches of Biology Portal.
+              <a href="https://www.britannica.com/browse/Branches-Biology">britannica.com/browse/Branches-Biology</a></li>
+        </ul>
+
+        <h3>Microbiology</h3>
+        <ul>
+          <li>Parker, N., Schneegurt, M., Thi Tu, A.-H., Lister, P., &amp; Forster, B. M. (2016). <em>Microbiology</em> (Ch. 1: Introduction). OpenStax.
+              <a href="https://openstax.org/books/microbiology/pages/1-introduction">openstax.org/books/microbiology/pages/1-introduction</a></li>
+        </ul>
+
+        <h3>Botany</h3>
+        <ul>
+          <li>Encyclopædia Britannica. (2026, November 16). Botany.
+              <a href="https://www.britannica.com/science/botany">britannica.com/science/botany</a></li>
+        </ul>
+      </div>
+
+      <div class="ref-group">
+        <h3>Zoology</h3>
+        <ul>
+          <li>Encyclopædia Britannica. (2026, November 6). Zoology.
+              <a href="https://www.britannica.com/science/zoology">britannica.com/science/zoology</a></li>
+        </ul>
+
+        <h3>Anatomy &amp; Physiology</h3>
+        <ul>
+          <li>Betts, J. G., Young, K. A., Wise, J. A., Johnson, E., Poe, B., Kruse, D. H., Korol, O., Johnson, J. E., Womble, M., &amp; DeSaix, P. (2022). <em>Anatomy and Physiology 2e</em> (Section 1.1: Overview of Anatomy and Physiology). OpenStax.
+              <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/1-1-overview-of-anatomy-and-physiology">openstax.org/books/anatomy-and-physiology-2e/pages/1-1-overview-of-anatomy-and-physiology</a></li>
+        </ul>
+
+        <h3>Images</h3>
+        <ul>
+          <li><a href="https://ph.pinterest.com/pin/1106900414685969513/">ph.pinterest.com/pin/1106900414685969513</a></li>
+          <li><a href="https://ph.pinterest.com/search/pins/?q=botany&amp;rs=typed&amp;query_pins=%5B%7B%22pin_id%22%3A65020788361439819%7D%5D">ph.pinterest.com/search/pins/?q=botany</a></li>
+          <li><a href="https://ph.pinterest.com/pin/65020788361439819/">ph.pinterest.com/pin/65020788361439819</a></li>
+          <li><a href="https://ph.pinterest.com/pin/730990583308978884/">ph.pinterest.com/pin/730990583308978884</a></li>
+          <li><a href="https://ph.pinterest.com/pin/1131248000166301285/">ph.pinterest.com/pin/1131248000166301285</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <p class="page-links">
+      <a class="swipe" href="#author">&#8593; previous</a>
+    </p>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer>
+    <p>Biology's Branches &copy; 2026 &middot; Kaytlyn Mae Diaz Calonzo</p>
+  </footer>
+
+</body>
+</html>
